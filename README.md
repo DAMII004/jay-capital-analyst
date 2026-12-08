@@ -37,6 +37,17 @@ On a machine with cron and a whole-hour time zone, add this entry using `crontab
 
 Append `--telegram` to the scheduled command if you have configured delivery. Raw provider responses and normalized snapshots are stored under `data/`. Preserve this directory between runs for daily comparisons and offline use.
 
+## Cloud schedule (GitHub Actions)
+
+`.github/workflows/daily-report.yml` runs the report every day at 22:00 UTC: 09:00 Melbourne during daylight saving (Oct–Apr) and 08:00 during standard time. No computer has to stay awake. GitHub may start scheduled runs up to about 30 minutes late.
+
+1. In the repo, open **Settings → Secrets and variables → Actions → New repository secret** and add the keys you use: `FRED_API_KEY`, `SEC_USER_AGENT`, `OPENAI_API_KEY`, `FINNHUB_API_KEY`, `COINGLASS_API_KEY`, `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`. Missing keys are fine, because those sections show as unavailable.
+2. Optional: under the **Variables** tab, add `OPENAI_MODEL`.
+3. Open **Actions → Daily report → Run workflow** to test it now.
+4. Each run sends the report to Telegram (if configured) and keeps it as a downloadable artifact for 90 days. `data/` is carried between runs through the Actions cache, so daily comparisons keep working.
+
+Keys live only in GitHub secrets, never in the repo. This repo is public, so consider making it private so that your theses and reports aren't visible to others.
+
 ## Add or edit a thesis
 
 Add a list item to `theses.yaml`. The numeric evaluator accepts named series, numbers, arithmetic, comparisons, and two functions. Unknown inputs return UNCLEAR.
