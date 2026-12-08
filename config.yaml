@@ -1,0 +1,36 @@
+watchlist: [NVDA, MSFT, ORCL, ANT]
+timezone: Australia/Melbourne
+hold_hours: 48
+news_blackout_minutes: 30
+insider_sale_usd: 1000000
+thresholds:
+  us2y: 0.05
+  us10y: 0.05
+  curve: 0.10
+  dollar: 0.25
+  credit: 0.15
+  core_pce_yoy: 0.1
+  cpi_yoy: 0.1
+  unemployment: 0.1
+  quote_pct: 0.75
+firm:
+  max_daily_loss_usd:
+  max_drawdown_usd:
+  news_trading_allowed:
+  overnight_allowed:
+  weekend_allowed:
+  instruments_allowed:
+  daily_loss_remaining_usd:
+  drawdown_remaining_usd:
+risk_per_trade_usd:
+markets:
+  NQ: {ticker: NQ=F, dollars_per_point: null, stop_distance: null}
+  ES: {ticker: ES=F, dollars_per_point: null, stop_distance: null}
+  Gold: {ticker: GC=F, dollars_per_point: null, stop_distance: null}
+  Oil: {ticker: CL=F, dollars_per_point: null, stop_distance: null}
+  AUD/USD: {ticker: AUDUSD=X, dollars_per_point: null, stop_distance: null}
+  EUR/USD: {ticker: EURUSD=X, dollars_per_point: null, stop_distance: null}
+  USD/JPY: {ticker: JPY=X, dollars_per_point: null, stop_distance: null}
+  BTC: {ticker: BTC-USD, dollars_per_point: null, stop_distance: null}
+unlocks: []
+# - {at: "2026-12-15T12:00:00+11:00", title: Example lockup, markets: [NQ], source: "https://issuer.example/"}

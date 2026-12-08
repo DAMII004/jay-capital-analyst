@@ -1,0 +1,13 @@
+- id: ai-capex-bubble
+  story: AI spending is running ahead of AI revenue and the trade is fragile.
+  supports:
+    - "delta('credit', 20) > 0.5"
+    - {text: "Did the issuer cut its own previously announced AI infrastructure capex guidance?", documents: [NVDA, MSFT, ORCL, ANT]}
+  breaks:
+    - {text: "Did the issuer explicitly report comparable AI revenue growth exceeding comparable capex growth?", documents: [NVDA, MSFT, ORCL, ANT]}
+    - {text: "Did an AI lab explicitly report a profitable quarter?", documents: [NVDA, MSFT, ORCL, ANT]}
+  watch_dates: ["2026-12-15 lockup expiry", "2026-12-10 FOMC (user note, verify against official calendar)"]
+- id: fed-hawkish
+  story: Inflation is sticky and the Fed keeps hiking.
+  supports: ["core_pce_yoy > 3", "delta('us2y', 20) > 0"]
+  breaks: ["falling('core_pce', 2)", "delta('us2y', 20) < -0.4"]
