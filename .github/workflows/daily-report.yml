@@ -58,6 +58,18 @@ jobs:
             python run_daily.py
           fi
 
+      # Shows the report on the run page (Summary tab) and in the log, no download needed.
+      - name: Show report
+        if: always()
+        run: |
+          f=$(ls -t reports/*.md 2>/dev/null | head -1)
+          if [ -n "$f" ]; then
+            cat "$f" >> "$GITHUB_STEP_SUMMARY"
+            echo "===== REPORT START ====="
+            cat "$f"
+            echo "===== REPORT END ====="
+          fi
+
       - name: Save data cache
         if: always()
         uses: actions/cache/save@v4
